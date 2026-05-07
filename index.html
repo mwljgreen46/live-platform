@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI直播运营平台 · 联通特色</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<!-- 侧边导航 -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📡</div>
+    <div class="logo-text">
+      <span class="logo-title">AI直播运营</span>
+      <span class="logo-sub">联通特色平台</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-label">核心功能</div>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">🏠</span><span>数据总览</span>
+      </a>
+      <a href="#" class="nav-item" data-page="live">
+        <span class="nav-icon">🔴</span><span>直播管理</span>
+        <span class="badge">3场</span>
+      </a>
+      <a href="#" class="nav-item" data-page="goods">
+        <span class="nav-icon">🛍️</span><span>商品管理</span>
+      </a>
+      <a href="#" class="nav-item" data-page="orders">
+        <span class="nav-icon">📦</span><span>订单售后</span>
+        <span class="badge red">12</span>
+      </a>
+      <a href="#" class="nav-item" data-page="review">
+        <span class="nav-icon">📊</span><span>复盘报告</span>
+      </a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">联通差异化</div>
+      <a href="#" class="nav-item" data-page="sms">
+        <span class="nav-icon">💬</span><span>短信触达</span>
+      </a>
+      <a href="#" class="nav-item" data-page="portrait">
+        <span class="nav-icon">🎯</span><span>数据画像</span>
+      </a>
+      <a href="#" class="nav-item" data-page="kol">
+        <span class="nav-icon">⭐</span><span>达人资源</span>
+      </a>
+      <a href="#" class="nav-item" data-page="ai">
+        <span class="nav-icon">🤖</span><span>AI助播</span>
+        <span class="badge blue">NEW</span>
+      </a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">平台设置</div>
+      <a href="#" class="nav-item" data-page="accounts">
+        <span class="nav-icon">🔗</span><span>账号绑定</span>
+      </a>
+      <a href="#" class="nav-item" data-page="customers">
+        <span class="nav-icon">👥</span><span>客户管理</span>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-user">
+    <div class="user-avatar">张</div>
+    <div class="user-info">
+      <div class="user-name">张运营</div>
+      <div class="user-role">MCN机构管理员</div>
+    </div>
+  </div>
+</aside>
+
+<!-- 主内容区 -->
+<main class="main-content">
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="breadcrumb" id="breadcrumb">数据总览</div>
+    </div>
+    <div class="topbar-right">
+      <div class="platform-tags">
+        <span class="ptag douyin">抖音</span>
+        <span class="ptag shipin">视频号</span>
+        <span class="ptag kuaishou">快手</span>
+      </div>
+      <div class="topbar-time" id="topbar-time"></div>
+      <div class="notification-btn" onclick="showNotifications()">
+        🔔 <span class="notif-dot"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 页面内容容器 -->
+  <div class="page-container" id="page-container">
+    <!-- 页面内容由JS渲染 -->
+  </div>
+</main>
+
+<!-- 直播详情弹窗 -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">弹窗标题</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- 通知面板 -->
+<div class="notification-panel" id="notification-panel">
+  <div class="notif-header">
+    <span>消息通知</span>
+    <button onclick="closeNotifications()">✕</button>
+  </div>
+  <div class="notif-list">
+    <div class="notif-item unread">
+      <div class="notif-icon">🔴</div>
+      <div class="notif-content">
+        <div class="notif-title">直播即将开始</div>
+        <div class="notif-desc">张小红的抖音直播将在30分钟后开始</div>
+        <div class="notif-time">5分钟前</div>
+      </div>
+    </div>
+    <div class="notif-item unread">
+      <div class="notif-icon">📦</div>
+      <div class="notif-content">
+        <div class="notif-title">新增售后申请</div>
+        <div class="notif-desc">订单 #20260507-0892 申请退款，金额¥299</div>
+        <div class="notif-time">12分钟前</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon">📊</div>
+      <div class="notif-content">
+        <div class="notif-title">复盘报告生成完成</div>
+        <div class="notif-desc">5月6日直播复盘报告已生成，GMV环比+23%</div>
+        <div class="notif-time">1小时前</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon">💬</div>
+      <div class="notif-content">
+        <div class="notif-title">短信营销完成</div>
+        <div class="notif-desc">本次发送2,340条短信，触达率92.3%</div>
+        <div class="notif-time">2小时前</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
